@@ -1,15 +1,21 @@
+<p align="center"><img src="docs/images/logo.png" width="110" alt=""></p>
+
 # Zenith Vega
 
-A server panel that grows with you. Vega shows your whole server as a disk of dust around a black hole: every app is a bright clump in orbit, and one that stops answering turns red and drifts off. From one place you can run your media apps, downloads, game servers and Discord bots.
+A server panel that grows with you. Vega shows your whole server as a disk of dust around a black hole: every app is a bright clump in orbit, and one that stops answering turns red and drifts off. From one place you can run your media apps, game servers and Discord bots.
+
+<p align="center"><img src="docs/images/home.jpg" alt="Vega's Home: every app in orbit around the black hole" width="100%"></p>
+
+<p align="center"><img src="docs/images/library.jpg" alt="The library, with sizes" width="49%"> <img src="docs/images/games.jpg" alt="Game servers" width="49%"></p>
 
 ## What it does
 
 - **Home:** every app at a glance, what needs you, who's watching, and the processor, memory, drive and heat.
-- **Media:** your library with sizes (shows, anime, movies, music, books, manga), delete a show, season, movie, album or artist, downloads from qBittorrent, Transmission, Deluge, SABnzbd or NZBGet, requests through Zenith Umbra, people on Solara or Jellyfin, and a Streaming page that checks your public address from around the world.
-- **Games:** start Minecraft or Terraria servers with mods.
+- **Media:** your library with sizes (shows, anime, movies, music, books, manga), delete a show, season, movie, album or artist, requests through Zenith Umbra, people on Solara or Jellyfin, and a Streaming page that checks your public address from around the world.
+- **Games:** run several game servers at once, any mix, with mods and backups: Core Keeper, Enshrouded, Factorio, Minecraft, Minecraft Bedrock, Palworld, Satisfactory, Terraria, Valheim and Vintage Story, or anything else with a Docker image.
 - **Bots:** the console, code, secrets and backups of any Discord bot in Docker.
 - **Server:** containers and their logs, app connections, automations, sharing, a terminal and who can sign in.
-- **Automations:** a stuck-download cleaner, keep my picks, disk guard, pause downloads while watching and nightly backups. Each is off until you turn it on.
+- **Automations:** nightly backups, a guard for a filling drive, and more. Each is off until you turn it on.
 
 ## What you need
 
@@ -64,11 +70,11 @@ You'll see a line like `Vega setup code: 1A2B-3C4D`.
 
 Open **Server**, then **Apps**. Every app Vega knows is listed under "Apps you can add". Fill in its address and its key or sign-in, then press **Connect**.
 
-- If Vega shares a Docker network with your apps, the address is the container name and port, like `http://sonarr:8989`.
-- Otherwise use the server's address, like `http://192.168.1.20:8989`.
-- Keys: Sonarr, Radarr, Lidarr, Prowlarr and SABnzbd keep theirs in their settings under General. Jellyfin: Dashboard, API Keys. Solara: make a key for Vega in its admin page. Umbra: set `UMBRA_LINK_KEY` in Umbra's compose file to a long random text and paste the same here.
+- If Vega shares a Docker network with your apps, the address is the container name and port, like `http://jellyfin:8096`.
+- Otherwise use the server's address, like `http://192.168.1.20:8096`.
+- Keys: most apps show theirs in their settings, usually under General. Jellyfin: Dashboard, API Keys. Solara: make a key for Vega in its admin page. Umbra: set `UMBRA_LINK_KEY` in Umbra's compose file to a long random text and paste the same here.
 
-Then open **Settings** and check **Media folder**: it's the path your Sonarr, Radarr and download app use for the folder you gave Vega as `/media-root` (often `/data`). Vega needs it to clear leftover files when it deletes something.
+Then open **Settings** and check **Media folder**: it's the path your media apps use for the folder you gave Vega as `/media-root` (often `/data`). Vega needs it to clear leftover files when it deletes something.
 
 ## Update
 
