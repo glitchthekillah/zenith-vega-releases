@@ -8,12 +8,15 @@ A server panel that grows with you. Vega shows your whole server as a disk of du
 
 <p align="center"><img src="docs/images/library.jpg" alt="The library, with sizes" width="49%"> <img src="docs/images/games.jpg" alt="Game servers" width="49%"></p>
 
+<p align="center"><img src="docs/images/files.jpg" alt="Files: folders, a list and a preview" width="100%"></p>
+
 ## What it does
 
 - **Home:** every app at a glance, what needs you, who's watching, and the processor, memory, drive and heat.
 - **Media:** your library with sizes (shows, anime, movies, music, books, manga), delete a show, season, movie, album or artist, requests through Zenith Umbra, people on Solara or Jellyfin, and a Streaming page that checks your public address from around the world.
 - **Games:** run several game servers at once, any mix, with mods and backups: Core Keeper, Enshrouded, Factorio, Minecraft, Minecraft Bedrock, Palworld, Satisfactory, Terraria, Valheim and Vintage Story, or anything else with a Docker image.
 - **Bots:** the console, code, secrets and backups of any Discord bot in Docker.
+- **Files:** your server's folders in a window that works like the one on your computer: drag, right-click, copy and paste, upload, edit text, zip, and a bin that keeps deleted things for 30 days. It opens only the folders you mount under `/files`.
 - **Server:** containers and their logs, app connections, automations, sharing, a terminal and who can sign in.
 - **Automations:** nightly backups, a guard for a filling drive, and more. Each is off until you turn it on.
 
@@ -43,6 +46,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - /path/to/your/media:/media-root      # the folder your media and downloads live in
       # - /path/to/your/bots:/bots           # optional: a folder holding your Discord bot folders
+      # - /srv:/files/srv                    # optional: folders to open on the Files page, each under /files
     # If your media apps run in Docker, put Vega on the same network so it can reach them by name:
     # networks: [your_media_network]
 # networks:
