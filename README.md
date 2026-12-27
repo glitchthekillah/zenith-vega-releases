@@ -95,3 +95,7 @@ Delete `owner.json` from Vega's `data` folder and restart Vega. It will ask you 
 - Use Vega only with media you have the right to access. It comes with no sources or indexers.
 - Backups from the Nightly backups automation are kept in `data/backups/nightly`.
 - Releases and what changed in each are listed on this page under Releases.
+
+## Credits
+
+Created by glitch: idea, features, design direction and technical direction, including the choice of languages and frameworks. Code written with Claude, an AI by Anthropic.
