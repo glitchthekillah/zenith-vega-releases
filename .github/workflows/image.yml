@@ -1,0 +1,50 @@
+# Builds the server image for a Vega release.
+# Runs here because builds on a public repository don't use up build minutes.
+# Every step writes to a file that is never published; this log only says what started and how it ended.
+name: image
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, like 1.2.3
+        required: true
+permissions:
+  contents: read
+  packages: write
+concurrency: image-${{ inputs.version }}
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Get the source
+        env:
+          KEY: ${{ secrets.VEGA_SOURCE_KEY }}
+        run: |
+          echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "Failed"; exit 1; }
+          mkdir -p ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          ssh-keyscan -q github.com > ~/.ssh/known_hosts 2>/dev/null || true
+          GIT_SSH_COMMAND='ssh -i ~/.ssh/id -o StrictHostKeyChecking=accept-new' git clone -q --depth 1 --branch "v$VERSION" git@github.com:glitchthekillah/zenith-vega.git src > /dev/null 2>&1 || { echo "Failed"; exit 1; }
+          rm -f ~/.ssh/id
+          echo "Done"
+      - name: Image
+        working-directory: src
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          q() { "$@" >> "$RUNNER_TEMP/build.log" 2>&1 || { echo "Failed"; exit 1; }; }
+          img=ghcr.io/glitchthekillah/zenith-vega
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin > /dev/null 2>&1 || { echo "Failed"; exit 1; }
+          q docker run --privileged --rm tonistiigi/binfmt --install arm64
+          q docker buildx create --use --name release
+          q docker buildx build . --platform linux/amd64,linux/arm64 --provenance=false --sbom=false --push \
+            -t "$img:$VERSION" -t "$img:${VERSION%.*}" -t "$img:latest" \
+            --label "org.opencontainers.image.source=https://github.com/glitchthekillah/zenith-vega" \
+            --label "org.opencontainers.image.title=zenith-vega" \
+            --label "org.opencontainers.image.description=Zenith Vega server panel" \
+            --label "org.opencontainers.image.version=$VERSION" \
+            --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" \
+            --label "org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          docker logout ghcr.io > /dev/null 2>&1 || true
+          echo "Done"
